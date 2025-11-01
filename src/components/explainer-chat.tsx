@@ -1,0 +1,145 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { nanoid } from "nanoid";
+
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form";
+import { Textarea } from "@/components/ui/textarea";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { useToast } from "@/hooks/use-toast";
+import type { Message } from "@/lib/types";
+import { getExplanation } from "@/app/actions";
+import { ChatMessage } from "./chat-message";
+
+const formSchema = z.object({
+  topic: z
+    .string()
+    .min(10, {
+      message: "Please enter a topic with at least 10 characters.",
+    })
+    .max(200, {
+      message: "Topic must not be longer than 200 characters.",
+    }),
+});
+
+export function ExplainerChat() {
+  const { toast } = useToast();
+  const [messages, setMessages] = useState<Message[]>([]);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      topic: "",
+    },
+  });
+
+  const { formState, reset } = form;
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({
+        top: scrollAreaRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  }, [messages]);
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const userMessage: Message = {
+      id: nanoid(),
+      role: "user",
+      content: values.topic,
+    };
+
+    const assistantMessage: Message = {
+      id: nanoid(),
+      role: "assistant",
+      content: "",
+      isLoading: true,
+    };
+
+    setMessages((prev) => [...prev, userMessage, assistantMessage]);
+    reset();
+
+    try {
+      const response = await getExplanation(values.topic);
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === assistantMessage.id
+            ? { ...msg, content: response, isLoading: false }
+            : msg
+        )
+      );
+    } catch (error) {
+      setMessages((prev) =>
+        prev.filter((msg) => msg.id !== assistantMessage.id)
+      );
+      toast({
+        variant: "destructive",
+        title: "An Error Occurred",
+        description:
+          "Sorry, we couldn't get an explanation at this time. Please try again.",
+      });
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <ScrollArea className="h-96 w-full pr-4" ref={scrollAreaRef}>
+        <div className="space-y-4">
+          {messages.length === 0 && (
+            <div className="flex h-96 items-center justify-center">
+              <p className="text-muted-foreground">
+                Ask a question to start the conversation.
+              </p>
+            </div>
+          )}
+          {messages.map((m) => (
+            <ChatMessage key={m.id} message={m} />
+          ))}
+        </div>
+      </ScrollArea>
+
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex items-start gap-2"
+        >
+          <FormField
+            control={form.control}
+            name="topic"
+            render={({ field }) => (
+              <FormItem className="flex-1">
+                <FormControl>
+                  <Textarea
+                    placeholder="e.g., Explain the history of the Israel-Palestine conflict"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <Button
+            type="submit"
+            disabled={formState.isSubmitting}
+            className="self-end"
+          >
+            Ask
+          </Button>
+        </form>
+      </Form>
+    </div>
+  );
+}
