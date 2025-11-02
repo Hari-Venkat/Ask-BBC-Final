@@ -98,7 +98,7 @@ export function ChatMessage({ message }: { message: Message }) {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="p-3 pt-0">
-                    <p className="text-sm text-accent-foreground/90">
+                    <p className="text-sm text-card-foreground/90">
                       {content.behindTheScenesFact}
                     </p>
                   </CardContent>
