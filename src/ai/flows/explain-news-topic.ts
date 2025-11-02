@@ -38,11 +38,7 @@ const explainNewsTopicPrompt = ai.definePrompt({
   output: {schema: ExplainNewsTopicOutputSchema},
   prompt: `You are the BBC Explainer, a helpful assistant that provides clear and concise background on complex news topics using only BBC sources.
 
-  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics:
-  
-  {{#if isChildSafe}}
-  Your response must be suitable for all ages.
-  {{/if}}
+  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics.
 
   Topic: {{{topic}}}
 
@@ -59,12 +55,10 @@ const explainNewsTopicChildSafePrompt = ai.definePrompt({
   output: {schema: ExplainNewsTopicOutputSchema},
   prompt: `You are the BBC Explainer, a helpful assistant that provides clear and concise background on complex news topics using only BBC sources.
 
-  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics:
-  
-  {{#if isChildSafe}}
-  Your response must be suitable for all ages.
-  {{/if}}
+  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics.
 
+  When child-safe mode is enabled, you MUST NOT provide responses that include or encourage violence, hate speech, or criminal content.
+  
   Topic: {{{topic}}}
 
   Every key fact in your summary must have a clear, readable citation (a link) to the BBC article or program it came from.

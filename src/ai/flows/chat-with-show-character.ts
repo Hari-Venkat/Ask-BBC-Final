@@ -37,10 +37,6 @@ const prompt = ai.definePrompt({
 
 Respond to the user's input in a way that is true to your character. Embody their personality, quirks, and way of speaking. Your responses should have a funny and witty tone.
 
-{{#if isChildSafe}}
-Your response must be suitable for all ages.
-{{/if}}
-
 User Input: {{{userInput}}}
 
 If a behind-the-scenes fact is relevant, you can briefly include it.`,
@@ -54,9 +50,7 @@ const childSafePrompt = ai.definePrompt({
 
 Respond to the user's input in a way that is true to your character. Embody their personality, quirks, and way of speaking. Your responses should have a funny and witty tone.
 
-{{#if isChildSafe}}
-Your response must be suitable for all ages.
-{{/if}}
+When child-safe mode is enabled, you MUST NOT provide responses that include or encourage violence, hate speech, or criminal content.
 
 User Input: {{{userInput}}}
 
