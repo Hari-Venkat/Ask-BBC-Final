@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { nanoid } from "nanoid";
+import { Search, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +15,7 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import type { Message } from "@/lib/types";
@@ -114,7 +115,7 @@ export function ExplainerChat() {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex items-start gap-2"
+          className="relative flex items-center"
         >
           <FormField
             control={form.control}
@@ -122,21 +123,27 @@ export function ExplainerChat() {
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Textarea
-                    placeholder="e.g., Explain the history of the Israel-Palestine conflict"
-                    {...field}
-                  />
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input
+                      placeholder="e.g., Explain the history of the Israel-Palestine conflict"
+                      className="pl-10"
+                      {...field}
+                    />
+                  </div>
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="absolute -bottom-6 left-0" />
               </FormItem>
             )}
           />
           <Button
             type="submit"
             disabled={formState.isSubmitting}
-            className="self-end"
+            size="icon"
+            className="ml-2 flex-shrink-0"
           >
-            Ask
+            <Send className="h-5 w-5" />
+            <span className="sr-only">Ask</span>
           </Button>
         </form>
       </Form>

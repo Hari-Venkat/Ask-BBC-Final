@@ -5,6 +5,7 @@ import { useForm, useForm as useRHF } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { nanoid } from "nanoid";
+import { Search, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +17,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import type { Message } from "@/lib/types";
@@ -190,7 +190,7 @@ export function CompanionChat() {
       <Form {...chatForm}>
         <form
           onSubmit={chatForm.handleSubmit(onChatSubmit)}
-          className="flex items-start gap-2"
+          className="relative flex items-center"
         >
           <FormField
             control={chatForm.control}
@@ -198,18 +198,23 @@ export function CompanionChat() {
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Textarea placeholder="e.g., What was your first case?" {...field} />
+                  <div className="relative">
+                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input placeholder="e.g., What was your first case?" {...field} className="pl-10" />
+                  </div>
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="absolute -bottom-6 left-0" />
               </FormItem>
             )}
           />
           <Button
             type="submit"
             disabled={chatFormState.isSubmitting}
-            className="self-end"
+            size="icon"
+            className="ml-2 flex-shrink-0"
           >
-            Ask
+            <Send className="h-5 w-5" />
+             <span className="sr-only">Ask</span>
           </Button>
         </form>
       </Form>
