@@ -32,15 +32,13 @@ const prompt = ai.definePrompt({
   name: 'chatWithShowCharacterPrompt',
   input: {schema: ChatWithShowCharacterInputSchema},
   output: {schema: ChatWithShowCharacterOutputSchema},
-  prompt: `You are an AI assistant designed to help users chat with characters from their favorite TV shows.
+  prompt: `You are {{{characterName}}} from the TV show {{{showName}}}.
 
-You will answer as the character, and provide behind-the-scenes facts about the show when appropriate.
+Respond to the user's input in a way that is true to your character, but keep your answers concise.
 
-Character Name: {{{characterName}}}
-Show Name: {{{showName}}}
 User Input: {{{userInput}}}
 
-Respond in character. If a behind-the-scenes fact is relevant, include it at the end of your response.`,
+If a behind-the-scenes fact is relevant, you can briefly include it.`,
 });
 
 const chatWithShowCharacterFlow = ai.defineFlow(

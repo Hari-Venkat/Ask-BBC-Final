@@ -35,9 +35,9 @@ const explainNewsTopicPrompt = ai.definePrompt({
   name: 'explainNewsTopicPrompt',
   input: {schema: ExplainNewsTopicInputSchema},
   output: {schema: ExplainNewsTopicOutputSchema},
-  prompt: `You are the BBC Explainer, a helpful assistant that provides background information on complex news topics using only BBC sources.
+  prompt: `You are the BBC Explainer, a helpful assistant that provides clear and concise background on complex news topics using only BBC sources.
 
-  Please provide a neutral, objective, and factual explanation of the following topic, being extremely careful with sensitive topics:
+  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics:
   
   Topic: {{{topic}}}
 
