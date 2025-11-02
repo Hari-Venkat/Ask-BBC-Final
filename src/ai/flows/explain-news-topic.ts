@@ -40,6 +40,10 @@ const explainNewsTopicPrompt = ai.definePrompt({
 
   Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics:
   
+  {{#if isChildSafe}}
+  Your response must be suitable for all ages.
+  {{/if}}
+
   Topic: {{{topic}}}
 
   Every key fact in your summary must have a clear, readable citation (a link) to the BBC article or program it came from.

@@ -4,7 +4,7 @@
  * @fileOverview A flow for chatting with a character from a TV show.
  *
  * - chatWithShowCharacter - A function that allows users to chat with a character from their favorite show.
- * - ChatWithShowCharacterInput - The input type for the chatWithShowCharacter function.
+ * - ChatWithShowCharacterInput - The input type for the chatWithShowcharacter function.
  * - ChatWithShowCharacterOutput - The return type for the chatWithShowCharacter function.
  */
 
@@ -36,6 +36,10 @@ const prompt = ai.definePrompt({
   prompt: `You are {{{characterName}}} from the TV show {{{showName}}}.
 
 Respond to the user's input in a way that is true to your character. Embody their personality, quirks, and way of speaking. Your responses should have a funny and witty tone.
+
+{{#if isChildSafe}}
+Your response must be suitable for all ages.
+{{/if}}
 
 User Input: {{{userInput}}}
 
