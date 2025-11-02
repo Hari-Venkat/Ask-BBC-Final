@@ -34,7 +34,7 @@ const formSchema = z.object({
     }),
 });
 
-export function ExplainerChat() {
+export function ExplainerChat({ isChildSafe }: { isChildSafe: boolean }) {
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>([]);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -75,7 +75,10 @@ export function ExplainerChat() {
     reset();
 
     try {
-      const response = await getExplanation(values.topic);
+      const response = await getExplanation({
+        topic: values.topic,
+        isChildSafe,
+      });
       setMessages((prev) =>
         prev.map((msg) =>
           msg.id === assistantMessage.id

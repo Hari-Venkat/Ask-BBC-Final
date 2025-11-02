@@ -13,6 +13,7 @@ import {z} from 'genkit';
 
 const ExplainNewsTopicInputSchema = z.object({
   topic: z.string().describe('The news topic to explain.'),
+  isChildSafe: z.boolean().optional().describe('Whether to enable child-safe mode.'),
 });
 export type ExplainNewsTopicInput = z.infer<typeof ExplainNewsTopicInputSchema>;
 
@@ -54,7 +55,16 @@ const explainNewsTopicFlow = ai.defineFlow(
     outputSchema: ExplainNewsTopicOutputSchema,
   },
   async input => {
-    const {output} = await explainNewsTopicPrompt(input);
+    const safetySettings = input.isChildSafe
+      ? [
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
+        ]
+      : [];
+
+    const {output} = await explainNewsTopicPrompt(input, { config: { safetySettings } });
     return output!;
   }
 );

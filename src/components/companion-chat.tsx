@@ -37,7 +37,7 @@ const chatSchema = z.object({
     .max(200, "Prompt must not be longer than 200 characters."),
 });
 
-export function CompanionChat() {
+export function CompanionChat({ isChildSafe }: { isChildSafe: boolean }) {
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>([]);
   const [config, setConfig] = useState<z.infer<typeof configSchema> | null>(
@@ -92,6 +92,7 @@ export function CompanionChat() {
       const response = await getCharacterResponse({
         ...config,
         userInput: values.prompt,
+        isChildSafe,
       });
       setMessages((prev) =>
         prev.map((msg) =>

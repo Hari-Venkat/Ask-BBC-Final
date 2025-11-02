@@ -7,14 +7,15 @@ import {
 } from "@/ai/flows/chat-with-show-character";
 import {
   explainNewsTopic,
+  type ExplainNewsTopicInput,
   type ExplainNewsTopicOutput,
 } from "@/ai/flows/explain-news-topic";
 
 export async function getExplanation(
-  topic: string
+  input: ExplainNewsTopicInput
 ): Promise<ExplainNewsTopicOutput> {
   try {
-    const output = await explainNewsTopic({ topic });
+    const output = await explainNewsTopic(input);
     return output;
   } catch (error) {
     console.error("Error in getExplanation:", error);

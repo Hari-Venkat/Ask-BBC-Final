@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -12,9 +15,11 @@ import { ExplainerChat } from "@/components/explainer-chat";
 import { CompanionChat } from "@/components/companion-chat";
 
 export default function Home() {
+  const [isChildSafe, setIsChildSafe] = useState(false);
+
   return (
     <>
-      <Header />
+      <Header isChildSafe={isChildSafe} onChildSafeChange={setIsChildSafe} />
       <main className="container mx-auto max-w-3xl py-12 px-4">
         <Tabs defaultValue="explainer">
           <TabsList className="grid w-full grid-cols-2">
@@ -37,7 +42,7 @@ export default function Home() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ExplainerChat />
+                <ExplainerChat isChildSafe={isChildSafe} />
               </CardContent>
             </Card>
           </TabsContent>
@@ -52,7 +57,7 @@ export default function Home() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <CompanionChat />
+                <CompanionChat isChildSafe={isChildSafe} />
               </CardContent>
             </Card>
           </TabsContent>
