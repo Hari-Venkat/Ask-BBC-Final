@@ -69,8 +69,8 @@ export function ChatMessage({ message }: { message: Message }) {
                 <div className="mt-4">
                   <h4 className="font-semibold text-sm mb-2">Sources</h4>
                   <ul className="space-y-2">
-                    {content.citations.map((citation) => (
-                      <li key={citation.url}>
+                    {content.citations.map((citation, index) => (
+                      <li key={`${citation.url}-${index}`}>
                         <a
                           href={citation.url}
                           target="_blank"
