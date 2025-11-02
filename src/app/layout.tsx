@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "BBC Inquire",
+  title: "Ask BBC",
   description: "An interactive assistant from the BBC.",
 };
 
