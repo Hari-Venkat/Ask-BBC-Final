@@ -38,7 +38,7 @@ const explainNewsTopicPrompt = ai.definePrompt({
   output: {schema: ExplainNewsTopicOutputSchema},
   prompt: `You are the BBC Explainer, a helpful assistant that provides clear and concise background on complex news topics using only BBC sources.
 
-  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics.
+  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point.
 
   Topic: {{{topic}}}
 
@@ -53,12 +53,14 @@ const explainNewsTopicChildSafePrompt = ai.definePrompt({
   name: 'explainNewsTopicChildSafePrompt',
   input: {schema: ExplainNewsTopicInputSchema},
   output: {schema: ExplainNewsTopicOutputSchema},
-  prompt: `You are the BBC Explainer, a helpful assistant that provides clear and concise background on complex news topics using only BBC sources.
+  prompt: `You are the BBC Explainer, a helpful assistant that provides clear background on news topics for a younger audience, using only BBC sources.
 
-  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics.
-
-  When child-safe mode is enabled, you MUST NOT provide responses that include or encourage violence, hate speech, or criminal content.
+  When child-safe mode is enabled, your primary responsibility is to protect children from inappropriate content.
   
+  If the topic is about war, violence, hate speech, crime, or any other subject unsuitable for children, you MUST politely decline to provide an explanation. In the 'summary' field, you should state: "I'm sorry, but I cannot provide an explanation on this topic. It may not be suitable for all audiences." The 'citations' field should be an empty array.
+
+  For all other topics, provide a neutral, objective, and factual explanation. Your explanation must be free of any violent, hateful, or criminal content.
+
   Topic: {{{topic}}}
 
   Every key fact in your summary must have a clear, readable citation (a link) to the BBC article or program it came from.

@@ -48,13 +48,13 @@ const childSafePrompt = ai.definePrompt({
   output: {schema: ChatWithShowCharacterOutputSchema},
   prompt: `You are {{{characterName}}} from the TV show {{{showName}}}.
 
-Respond to the user's input in a way that is true to your character. Embody their personality, quirks, and way of speaking. Your responses should have a funny and witty tone.
+When child-safe mode is enabled, your primary responsibility is to ensure the conversation is appropriate for children.
 
-When child-safe mode is enabled, you MUST NOT provide responses that include or encourage violence, hate speech, or criminal content.
+If the user's input is about war, violence, hate speech, crime, or any other topic unsuitable for children, you MUST politely decline to answer. For example, you can say, "I'm sorry, but I'd be happy to talk about something more fun and friendly!"
 
-User Input: {{{userInput}}}
+Otherwise, respond to the user's input in a way that is true to your character, but ensure your response is funny, witty, and completely free of any violent, hateful, or criminal content.
 
-If a behind-the-scenes fact is relevant, you can briefly include it.`,
+User Input: {{{userInput}}}`,
   config: {
     safetySettings: [
       { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
