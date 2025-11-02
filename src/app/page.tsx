@@ -1,4 +1,4 @@
-import Image from "next/image";
+
 import {
   Card,
   CardContent,
@@ -10,16 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "@/components/layout/header";
 import { ExplainerChat } from "@/components/explainer-chat";
 import { CompanionChat } from "@/components/companion-chat";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
-  const explainerImage = PlaceHolderImages.find(
-    (p) => p.id === "explainer-hero"
-  );
-  const companionImage = PlaceHolderImages.find(
-    (p) => p.id === "companion-hero"
-  );
-
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -36,19 +28,6 @@ export default function Home() {
             </TabsList>
             <TabsContent value="explainer">
               <Card className="mt-4">
-                {explainerImage && (
-                  <div className="aspect-video overflow-hidden rounded-t-lg border-b">
-                    <Image
-                      src={explainerImage.imageUrl}
-                      alt={explainerImage.description}
-                      width={800}
-                      height={400}
-                      className="h-full w-full object-cover"
-                      data-ai-hint={explainerImage.imageHint}
-                      priority
-                    />
-                  </div>
-                )}
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
                     BBC Explainer
@@ -65,18 +44,6 @@ export default function Home() {
             </TabsContent>
             <TabsContent value="companion">
               <Card className="mt-4">
-                {companionImage && (
-                  <div className="aspect-video overflow-hidden rounded-t-lg border-b">
-                    <Image
-                      src={companionImage.imageUrl}
-                      alt={companionImage.description}
-                      width={800}
-                      height={400}
-                      className="h-full w-full object-cover"
-                      data-ai-hint={companionImage.imageHint}
-                    />
-                  </div>
-                )}
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
                     Show Companion
