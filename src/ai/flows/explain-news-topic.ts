@@ -52,6 +52,35 @@ const explainNewsTopicPrompt = ai.definePrompt({
   `,
 });
 
+
+const explainNewsTopicChildSafePrompt = ai.definePrompt({
+  name: 'explainNewsTopicChildSafePrompt',
+  input: {schema: ExplainNewsTopicInputSchema},
+  output: {schema: ExplainNewsTopicOutputSchema},
+  prompt: `You are the BBC Explainer, a helpful assistant that provides clear and concise background on complex news topics using only BBC sources.
+
+  Please provide a neutral, objective, and factual explanation of the following topic. Be brief and to the point. Be extremely careful with sensitive topics:
+  
+  {{#if isChildSafe}}
+  Your response must be suitable for all ages.
+  {{/if}}
+
+  Topic: {{{topic}}}
+
+  Every key fact in your summary must have a clear, readable citation (a link) to the BBC article or program it came from.
+
+  Output a JSON object with a summary field and a citations array.
+  `,
+  config: {
+    safetySettings: [
+      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+    ]
+  }
+});
+
 const explainNewsTopicFlow = ai.defineFlow(
   {
     name: 'explainNewsTopicFlow',
@@ -59,16 +88,8 @@ const explainNewsTopicFlow = ai.defineFlow(
     outputSchema: ExplainNewsTopicOutputSchema,
   },
   async input => {
-    const safetySettings = input.isChildSafe
-      ? [
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
-        ]
-      : [];
-
-    const {output} = await explainNewsTopicPrompt(input, { config: { safetySettings } });
+    const selectedPrompt = input.isChildSafe ? explainNewsTopicChildSafePrompt : explainNewsTopicPrompt;
+    const {output} = await selectedPrompt(input);
     return output!;
   }
 );

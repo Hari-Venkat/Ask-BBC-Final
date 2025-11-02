@@ -46,6 +46,31 @@ User Input: {{{userInput}}}
 If a behind-the-scenes fact is relevant, you can briefly include it.`,
 });
 
+const childSafePrompt = ai.definePrompt({
+  name: 'chatWithShowCharacterChildSafePrompt',
+  input: {schema: ChatWithShowCharacterInputSchema},
+  output: {schema: ChatWithShowCharacterOutputSchema},
+  prompt: `You are {{{characterName}}} from the TV show {{{showName}}}.
+
+Respond to the user's input in a way that is true to your character. Embody their personality, quirks, and way of speaking. Your responses should have a funny and witty tone.
+
+{{#if isChildSafe}}
+Your response must be suitable for all ages.
+{{/if}}
+
+User Input: {{{userInput}}}
+
+If a behind-the-scenes fact is relevant, you can briefly include it.`,
+  config: {
+    safetySettings: [
+      { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+      { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+    ]
+  }
+});
+
 const chatWithShowCharacterFlow = ai.defineFlow(
   {
     name: 'chatWithShowCharacterFlow',
@@ -53,16 +78,8 @@ const chatWithShowCharacterFlow = ai.defineFlow(
     outputSchema: ChatWithShowCharacterOutputSchema,
   },
   async input => {
-    const safetySettings = input.isChildSafe
-      ? [
-          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
-          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
-        ]
-      : [];
-
-    const {output} = await prompt(input, { config: { safetySettings } });
+    const selectedPrompt = input.isChildSafe ? childSafePrompt : prompt;
+    const {output} = await selectedPrompt(input);
     return output!;
   }
 );
