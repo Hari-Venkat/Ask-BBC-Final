@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -96,11 +97,11 @@ export function ExplainerChat() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <ScrollArea className="h-96 w-full pr-4" ref={scrollAreaRef}>
-        <div className="space-y-4">
+    <div className="flex h-full flex-col gap-4">
+      <ScrollArea className="flex-1 w-full pr-4" ref={scrollAreaRef}>
+        <div className="space-y-4 h-full">
           {messages.length === 0 && (
-            <div className="flex h-96 items-center justify-center">
+            <div className="flex h-full items-center justify-center">
               <p className="text-muted-foreground">
                 Ask a question to start the conversation.
               </p>

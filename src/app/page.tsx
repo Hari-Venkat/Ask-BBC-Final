@@ -13,11 +13,11 @@ import { CompanionChat } from "@/components/companion-chat";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex h-screen flex-col bg-background">
       <Header />
-      <main className="flex-1">
-        <div className="container mx-auto max-w-3xl py-8 px-4">
-          <Tabs defaultValue="explainer" className="w-full">
+      <main className="flex-1 overflow-hidden">
+        <div className="container mx-auto flex h-full max-w-3xl flex-col py-4 px-4">
+          <Tabs defaultValue="explainer" className="flex flex-1 flex-col">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="explainer">
                 <span className="font-headline">Explainer</span>
@@ -26,8 +26,11 @@ export default function Home() {
                 <span className="font-headline">Show Companion</span>
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="explainer">
-              <Card className="mt-4">
+            <TabsContent
+              value="explainer"
+              className="mt-4 flex-1 overflow-hidden"
+            >
+              <Card className="flex h-full flex-col">
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
                     BBC Explainer
@@ -37,13 +40,16 @@ export default function Home() {
                     from the BBC archives.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-1 overflow-hidden">
                   <ExplainerChat />
                 </CardContent>
               </Card>
             </TabsContent>
-            <TabsContent value="companion">
-              <Card className="mt-4">
+            <TabsContent
+              value="companion"
+              className="mt-4 flex-1 overflow-hidden"
+            >
+              <Card className="flex h-full flex-col">
                 <CardHeader>
                   <CardTitle className="font-headline text-3xl">
                     Show Companion
@@ -52,7 +58,7 @@ export default function Home() {
                     Chat with characters from your favorite BBC shows.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-1 overflow-hidden">
                   <CompanionChat />
                 </CardContent>
               </Card>
