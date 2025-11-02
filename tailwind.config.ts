@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['Playfair Display', 'serif'],
+        body: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+        headline: ['"Georgia"', '"Times New Roman"', 'Times', 'serif'],
         code: ['monospace'],
       },
       colors: {
