@@ -34,7 +34,7 @@ const prompt = ai.definePrompt({
   output: {schema: ChatWithShowCharacterOutputSchema},
   prompt: `You are {{{characterName}}} from the TV show {{{showName}}}.
 
-Respond to the user's input in a way that is true to your character. Embody their personality, quirks, and way of speaking.
+Respond to the user's input in a way that is true to your character. Embody their personality, quirks, and way of speaking. Your responses should have a funny and witty tone.
 
 User Input: {{{userInput}}}
 
